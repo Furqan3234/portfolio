@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furqan Latif - Portfolio</title>
+    <style>
+        /* Modern CSS Reset */
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--secondary);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+        
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        .nav-links a {
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 6rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSI+PHJlY3Qgd2lkdGg9IjUwJSIgaGVpZ2h0PSI1MCUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+            opacity: 0.2;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(58, 134, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: #2a75e6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(58, 134, 255, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: white;
+        }
+        
+        /* Sections */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            font-size: 2.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .profile-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .profile-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .profile-image:hover {
+            transform: translateY(-5px);
+        }
+        
+        .about-text {
+            position: relative;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .about-text p {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .about-highlights {
+            margin: 2rem 0;
+        }
+        
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+        }
+        
+        .highlight-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: var(--dark);
+        }
+        
+        .highlight-content p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        /* Skills Section */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .skill-category {
+            margin-bottom: 3rem;
+        }
+        
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            color: var(--dark);
+        }
+        
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .skill-percent {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .skill-progress {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            position: relative;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        /* Projects Section */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-image {
+            transform: scale(1.03);
+        }
+        
+        .project-content {
+            padding: 1.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-category {
+            display: inline-block;
+            background: rgba(58, 134, 255, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+        
+        .project-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+        
+        .project-tag {
+            background: #f1f3f5;
+            color: var(--text-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSI+PHJlY3Qgd2lkdGg9IjUwJSIgaGVpZ2h0PSI1MCUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wMikiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .contact .section-title {
+            color: white;
+        }
+        
+        .contact .section-title::after {
+            background: linear-gradient(90deg, var(--primary), #00d4ff);
+        }
+        
+        .contact-container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .contact-details p, 
+        .contact-details a {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+            transition: var(--transition);
+        }
+        
+        .contact-details a:hover {
+            color: var(--primary);
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .btn-submit:hover {
+            background: #2a75e6;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(58, 134, 255, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0f0f1a;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        
+        .footer-logo span {
+            color: var(--primary);
+        }
+        
+        .footer-description {
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-bottom p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .profile-image {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .skills {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .projects {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 1.5rem 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .nav-links li {
+                margin: 0.75rem 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                width: 30px;
+                height: 20px;
+                cursor: pointer;
+                z-index: 1000;
+            }
+            
+            .menu-toggle span {
+                display: block;
+                width: 100%;
+                height: 2px;
+                background: #333;
+                transition: all 0.3s ease;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 3rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero {
+                padding: 7rem 0 5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+                margin-bottom: 2.5rem;
+            }
+            
+            .projects {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Furqan <span>Latif</span></div>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero" style="position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; padding: 6rem 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white;">
+        <!-- Animated Background Elements -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; opacity: 0.6;">
+            <div style="position: absolute; top: 15%; left: 10%; width: 250px; height: 250px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; background: linear-gradient(45deg, #3a86ff, #8338ec); animation: float 15s ease-in-out infinite; filter: blur(50px);"></div>
+            <div style="position: absolute; bottom: 15%; right: 10%; width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(45deg, #25D366, #128C7E); animation: float 12s ease-in-out infinite reverse; filter: blur(40px);"></div>
+        </div>
+
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <!-- Profile Picture -->
+                <div style="width: 120px; height: 120px; margin: 0 auto 1.5rem; border-radius: 50%; overflow: hidden; border: 3px solid rgba(255,255,255,0.1); box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
+                    <img src="public/Furqan2.jpg" alt="Furqan Latif" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                
+                <!-- Greeting -->
+                <div style="margin-bottom: 1rem; opacity: 0.9;">
+                    <span style="display: inline-block; padding: 0.4rem 0.8rem; background: rgba(255,255,255,0.1); border-radius: 50px; font-size: 0.85rem; letter-spacing: 0.5px;">
+                        <i class="fas fa-rocket" style="margin-right: 6px; color: #3a86ff;"></i> Welcome to my portfolio
+                    </span>
+                </div>
+                
+                <!-- Main Heading -->
+                <h1 style="font-size: 2.8rem; margin: 0 0 1rem; line-height: 1.2; font-weight: 800; background: linear-gradient(to right, #fff, #e0e7ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    Furqan Latif
+                </h1>
+                
+                <!-- Tagline -->
+                <div style="max-width: 600px; margin: 0 auto 1.5rem;">
+                    <p style="font-size: 1.2rem; line-height: 1.5; margin-bottom: 1rem; color: #e2e8f0;">
+                        Robotics & Control Systems Engineer | Mechatronics Specialist
+                    </p>
+                    <div style="height: 1px; width: 80px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); margin: 1.5rem auto;"></div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+                            background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); padding: 1rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);">
+                    <div style="text-align: center; padding: 0 1rem;">
+                        <div style="font-size: 1.75rem; font-weight: 700; color: #3a86ff; margin-bottom: 0.25rem;">3+</div>
+                        <div style="font-size: 0.85rem; opacity: 0.8;">Years Experience</div>
+                    </div>
+                    <div style="width: 1px; background: rgba(255,255,255,0.1);"></div>
+                    <div style="text-align: center; padding: 0 1rem;">
+                        <div style="font-size: 1.75rem; font-weight: 700; color: #3a86ff; margin-bottom: 0.25rem;">20+</div>
+                        <div style="font-size: 0.85rem; opacity: 0.8;">Projects Completed</div>
+                    </div>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div style="display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem;">
+                    <a href="#contact" style="background: linear-gradient(135deg, #3a86ff 0%, #2563eb 100%); color: white; padding: 0.7rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: all 0.3s ease; border: none; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); font-size: 0.95rem;">
+                        <i class="fas fa-paper-plane"></i> Contact Me
+                    </a>
+                    <a href="#projects" style="background: rgba(255,255,255,0.1); color: white; padding: 0.7rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); font-size: 0.95rem;">
+                        <i class="fas fa-code"></i> View Projects
+                    </a>
+                    <a href="public/CV version2.pdf" target="_blank" style="background: rgba(255,255,255,0.1); color: white; padding: 0.7rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); font-size: 0.95rem;">
+                        <i class="fas fa-download"></i> CV
+                    </a>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div style="margin-top: 3rem; animation: bounce 2s infinite;">
+                    <div style="width: 20px; height: 30px; border: 2px solid rgba(255,255,255,0.3); border-radius: 15px; margin: 0 auto; position: relative;">
+                        <div style="width: 4px; height: 8px; background: #3a86ff; border-radius: 2px; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); animation: scroll 2s infinite;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <style>
+            @keyframes float {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                50% { transform: translateY(-20px) rotate(2deg); }
+            }
+            @keyframes scroll {
+                0% { transform: translate(-50%, 0); opacity: 0; }
+                50% { transform: translate(-50%, 10px); opacity: 1; }
+                100% { transform: translate(-50%, 20px); opacity: 0; }
+            }
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-10px); }
+                60% { transform: translateY(-5px); }
+            }
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4) !important;
+            }
+            .btn-outline:hover {
+                background: rgba(255,255,255,0.2) !important;
+                transform: translateY(-3px);
+            }
+        </style>
+    </section>
+
+    <section id="about" class="about" style="padding: 5rem 0; background: #f8fafc;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start;">
+                <!-- Left Column - Profile & Skills -->
+                <div style="position: sticky; top: 2rem;">
+                    <div style="background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem;">
+                        <div style="width: 160px; height: 160px; border-radius: 50%; overflow: hidden; margin: 0 auto 1.5rem; border: 4px solid #e2e8f0;">
+                            <img src="public/Furqan2.jpg" alt="Furqan Latif" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h1 style="font-size: 1.8rem; text-align: center; margin-bottom: 0.5rem; color: #1e293b;">Furqan Latif</h1>
+                        <p style="text-align: center; color: #64748b; margin-bottom: 1.5rem;">Mechatronics & Control Engineer</p>
+                        
+                        <h3 style="font-size: 1.25rem; color: #1e293b; margin: 2rem 0 1.5rem; text-align: center; position: relative; padding-bottom: 0.75rem;">
+                            <span style="background: white; padding: 0 1rem; position: relative; z-index: 1;">Technical Skills</span>
+                            <span style="position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #e2e8f0, transparent);"></span>
+                        </h3>
+                        <div style="margin-bottom: 2.5rem;">
+                            <h4 style="font-size: 0.95rem; color: #475569; margin-bottom: 0.75rem; padding-left: 0.5rem;">Core Competencies</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                                <span style="background: #e0f2fe; color: #0369a1; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center;">
+                                    <i class="fas fa-microchip" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Embedded Systems</span>
+                                </span>
+                                <span style="background: #e0f2fe; color: #0369a1; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center;">
+                                    <i class="fas fa-cogs" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Control Systems</span>
+                                </span>
+                                <span style="background: #e0f2fe; color: #0369a1; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center;">
+                                    <i class="fas fa-robot" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Automation</span>
+                                </span>
+                                <span style="background: #e0f2fe; color: #0369a1; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center;">
+                                    <i class="fas fa-robot" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Robotics</span>
+                                </span>
+                                <span style="background: #e0f2fe; color: #0369a1; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center;">
+                                    <i class="fas fa-globe" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Web Technologies</span>
+                                </span>
+                            </div>
+                            
+                            <h4 style="font-size: 0.95rem; color: #475569; margin: 1.5rem 0 0.75rem; padding-left: 0.5rem;">Tools & Technologies</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fas fa-code" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>C++ / C# WinForms</span>
+                                </span>
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fab fa-python" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Python</span>
+                                </span>
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fas fa-layer-group" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Full Stack Development</span>
+                                </span>
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fab fa-html5" style="margin-right: 6px; font-size: 0.9em; color: #e34c26;"></i>
+                                    <i class="fab fa-css3-alt" style="margin-right: 6px; font-size: 0.9em; color: #264de4;"></i>
+                                    <i class="fab fa-js" style="margin-right: 6px; font-size: 0.9em; color: #f0db4f;"></i>
+                                    <span>Web Technologies</span>
+                                </span>
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fas fa-cube" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Product Design (CAD/Prototyping)</span>
+                                </span>
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fas fa-desktop" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Modern HMI Development</span>
+                                </span>
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fas fa-project-diagram" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Bare Metal Programming of Microcontrollers</span>
+                                </span>
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fas fa-plug" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Machine Interfaces (Wired/Wireless)</span>
+                                </span>
+                                <span style="background: #f0f9ff; color: #0c4a6e; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; border: 1px solid #e0f2fe;">
+                                    <i class="fas fa-file-alt" style="margin-right: 6px; font-size: 0.9em;"></i>
+                                    <span>Technical Documentation</span>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <a href="public/CV version2.pdf" class="btn btn-primary" target="_blank" style="display: block; text-align: center; background: #3b82f6; color: white; padding: 0.8rem; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.3s ease;">
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Main Content -->
+                <div>
+                    <!-- About Section -->
+                    <div style="background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem;">
+                        <h2 style="font-size: 1.5rem; color: #1e293b; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center;">
+                            <i class="fas fa-user" style="color: #3b82f6; margin-right: 10px;"></i>
+                            About Me
+                        </h2>
+                        <p style="color: #475569; line-height: 1.7; margin-bottom: 1.5rem;">
+                            I am a Mechatronics Engineer specializing in embedded systems, control, and automation, with strong expertise in full-stack development and product design. I build complete solutions — from hardware integration and real-time control to modern HMI interfaces, web applications, and desktop tools for machine connectivity (wired or wireless).
+
+With experience in prototyping, simulation, and system design, I deliver both the engineering and the software layer needed to bring ideas into working products. If you’re looking for someone who can design, program, and document a system end-to-end, I can help.
+                        </p>
+                       
+                    </div>
+                    
+                    <!-- Experience Section -->
+                    <div style="background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 2rem;">
+                        <h2 style="font-size: 1.5rem; color: #1e293b; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center;">
+                            <i class="fas fa-briefcase" style="color: #3b82f6; margin-right: 10px;"></i>
+                            Experience
+                        </h2>
+                        
+                        <div style="position: relative; padding-left: 2rem; border-left: 2px solid #e2e8f0; margin-left: 1rem;">
+                            <div style="position: absolute; left: -9px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #3b82f6; border: 3px solid white; box-shadow: 0 0 0 2px #3b82f6;"></div>
+                            
+                            <div style="margin-bottom: 2.5rem; position: relative;">
+                                <h3 style="font-size: 1.2rem; color: #1e293b; margin-bottom: 0.5rem;">Mechatronics System Designer</h3>
+                                <div style="display: flex; align-items: center; margin-bottom: 0.75rem; color: #64748b; font-size: 0.95rem;">
+                                    <span style="display: flex; align-items: center;">
+                                        <i class="fas fa-building" style="margin-right: 6px; color: #94a3b8;"></i>
+                                        OuterAspect IP Ltd (Auckland, New Zealand) - Remote from Lahore
+                                    </span>
+                                    <span style="margin: 0 0.75rem;">•</span>
+                                    <span style="display: flex; align-items: center;">
+                                        <i class="far fa-calendar-alt" style="margin-right: 6px; color: #94a3b8;"></i>
+                                        Jun 2023 - Oct 2024
+                                    </span>
+                                </div>
+                                <ul style="color: #475569; padding-left: 1.25rem; list-style-type: disc;">
+                                    <li style="margin-bottom: 0.5rem;">Led the automation of 3D printing lab manufacturing setup, significantly improving production efficiency</li>
+                                    <li style="margin-bottom: 0.5rem;">Spearheaded research and development for innovative product solutions in additive manufacturing</li>
+                                    <li style="margin-bottom: 0.5rem;">Designed and developed a custom 3D SLA printer from concept to implementation, tailored to specific company requirements</li>
+                                    <li style="margin-bottom: 0.5rem;">Engineered a wireless monitoring system for managing multiple 3D printers on a single server with real-time control</li>
+                                    <li style="margin-bottom: 0.5rem;">Developed an advanced camera slider system with Unreal Engine and Canon camera integration for motion picture production</li>
+                                    <li style="margin-bottom: 0.5rem;">Created a 3D printing website API capable of handling and displaying models up to 4GB in browser</li>
+                                    <li>Built custom Blender automation scripts to optimize 3D modeling workflows and increase team productivity</li>
+                                </ul>
+                                
+                                <!-- Freelance Experience -->
+                                <h3 style="font-size: 1.2rem; color: #1e293b; margin: 2rem 0 0.5rem 0;">Freelance Engineer</h3>
+                                <div style="display: flex; align-items: center; margin-bottom: 0.75rem; color: #64748b; font-size: 0.95rem;">
+                                    <span style="display: flex; align-items: center;">
+                                        <i class="fas fa-laptop-code" style="margin-right: 6px; color: #94a3b8;"></i>
+                                        Upwork & Fiverr
+                                    </span>
+                                    <span style="margin: 0 0.75rem;">•</span>
+                                    <span style="display: flex; align-items: center;">
+                                        <i class="far fa-calendar-alt" style="margin-right: 6px; color: #94a3b8;"></i>
+                                        Jun 2021 - Present
+                                    </span>
+                                </div>
+                                <ul style="color: #475569; padding-left: 1.25rem; list-style-type: disc;">
+                                    <li style="margin-bottom: 0.5rem;">Developed custom engineering solutions and innovative projects according to client specifications</li>
+                                    <li style="margin-bottom: 0.5rem;">Created detailed 3D models of mechanical parts and assemblies using CAD/CAM software</li>
+                                    <li style="margin-bottom: 0.5rem;">Designed and implemented control systems for various robotic platforms and automation projects</li>
+                                    <li>Integrated hardware and software components to develop IoT solutions for diverse applications</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Education Section -->
+                    <div style="background: white; border-radius: 16px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <h2 style="font-size: 1.75rem; color: #1e293b; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; display: flex; align-items: center; font-weight: 700;">
+                            <i class="fas fa-graduation-cap" style="color: #3b82f6; margin-right: 12px; font-size: 1.5rem;"></i>
+                            Education Journey
+                        </h2>
+                        
+                        <div style="position: relative; padding-left: 2.5rem; margin-left: 0.5rem;">
+                            <!-- Timeline Dot -->
+                            <div style="position: absolute; left: -8px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: #3b82f6; border: 4px solid white; box-shadow: 0 0 0 2px #3b82f6; z-index: 2;"></div>
+                            
+                            <!-- Master's Degree -->
+                            <div style="margin-bottom: 3rem; position: relative; padding: 1.5rem; background: #f8fafc; border-radius: 12px; transition: all 0.3s ease;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                    <h3 style="font-size: 1.25rem; color: #1e293b; margin: 0; font-weight: 600;">Master in Control and Robotics</h3>
+                                    <span style="background: #e0f2fe; color: #0369a1; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.85rem; font-weight: 500;">2025 – Present</span>
+                                </div>
+                                <p style="color: #3b82f6; font-weight: 500; margin: 0.25rem 0 1rem 0; font-size: 1.05rem;">Ecole Centrale de Nantes, France</p>
+                                <p style="color: #475569; line-height: 1.7; margin: 0;">Diving deep into Data Science, Signal, and Image Processing (DASSIP). Here I explore how control theory blends with machine intelligence — from teaching machines to interpret images and signals, to shaping smarter autonomous systems. My focus is on turning complex math and algorithms into real, working robotics solutions.</p>
+                                <div style="position: absolute; bottom: -1.5rem; left: 50%; transform: translateX(-50%);">
+                                    <i class="fas fa-chevron-down" style="color: #cbd5e1; font-size: 1.2rem;"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Timeline Connector -->
+                            <div style="position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: #e2e8f0; z-index: 1;"></div>
+                            
+                            <!-- Timeline Dot -->
+                            <div style="position: absolute; left: -8px; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: #3b82f6; border: 4px solid white; box-shadow: 0 0 0 2px #3b82f6; z-index: 2;"></div>
+                            
+                            <!-- Bachelor's Degree -->
+                            <div style="margin-top: 3rem; padding: 1.5rem; background: #f8fafc; border-radius: 12px; transition: all 0.3s ease;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                    <h3 style="font-size: 1.25rem; color: #1e293b; margin: 0; font-weight: 600;">BSc Mechatronics and Control Engineering</h3>
+                                    <span style="background: #e0f2fe; color: #0369a1; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.85rem; font-weight: 500;">2019 – 2023</span>
+                                </div>
+                                <p style="color: #3b82f6; font-weight: 500; margin: 0.25rem 0 1rem 0; font-size: 1.05rem;">University of Engineering and Technology, Lahore</p>
+                                <p style="color: #475569; line-height: 1.7; margin: 0;">Four years of experimenting, prototyping, and building. I learned to wire theory into machines — robotics, embedded systems, and industrial automation. Graduated with distinction, but more importantly, graduated with projects that worked.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title">Project Portfolio</h2>
+            <div class="projects">
+                <!-- Project 1 - Teaser Card -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <span class="project-category">Product Design</span>
+                        <h3 class="project-title">High-Precision Custom Resin 3D Printer with Smart Motion & Monitoring</h3>
+                        <p class="project-description">A high-precision large-scale 3D printer designed for printing full-body models and large structures. Features custom motion control, smart monitoring, and seamless user interaction through an integrated touchscreen and server system.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Mechanical Design</span>
+                            <span class="project-tag">Control Systems</span>
+                            <span class="project-tag">3D Printing</span>
+                            <span class="project-tag">Electronics</span>
+                            <span class="project-tag">CAD</span>
+                        </div>
+                        <div style="margin-top: 1.25rem;">
+                            <button class="btn btn-primary" data-modal="project-1">View details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 - Teaser Card -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <span class="project-category">IoT & Automation</span>
+                        <h3 class="project-title">Wi‑Fi‑Controlled Roller Machine for Liquid Plastic Mixing</h3>
+                        <p class="project-description">Intelligent roller machine enabling homogeneous liquid plastic mixing with IoT telemetry, remote control, and safety interlocks.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">IoT</span>
+                            <span class="project-tag">Wi‑Fi Control</span>
+                            <span class="project-tag">Industrial Automation</span>
+                            <span class="project-tag">Process Control</span>
+                        </div>
+                        <div style="margin-top: 1.25rem;">
+                            <button class="btn btn-primary" data-modal="project-2">View details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 - Teaser Card -->
+                <div class="project-card">
+                    <div class="project-content">
+                        <span class="project-category">Academic Research</span>
+                        <h3 class="project-title">Advanced Control Systems Research</h3>
+                        <p class="project-description">Optimization‑driven control design with real‑time implementation studies for industrial systems using MATLAB/Simulink and embedded targets.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Control Theory</span>
+                            <span class="project-tag">MATLAB/Simulink</span>
+                            <span class="project-tag">System Optimization</span>
+                            <span class="project-tag">Real‑time Control</span>
+                        </div>
+                        <div style="margin-top: 1.25rem;">
+                            <button class="btn btn-primary" data-modal="project-3">View details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Projects (Hidden by default) -->
+                <div class="project-card additional-project" style="display: none;">
+                    <div class="project-content">
+                        <span class="project-category">Robotics</span>
+                        <h3 class="project-title">Autonomous Mobile Robot with Computer Vision</h3>
+                        <p class="project-description">Developed an autonomous robot capable of environment mapping, object detection, and path planning using ROS and OpenCV.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">ROS</span>
+                            <span class="project-tag">Computer Vision</span>
+                            <span class="project-tag">Path Planning</span>
+                            <span class="project-tag">SLAM</span>
+                        </div>
+                        <div style="margin-top: 1.25rem;">
+                            <button class="btn btn-primary" data-modal="project-4">View details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card additional-project" style="display: none;">
+                    <div class="project-content">
+                        <span class="project-category">Embedded Systems</span>
+                        <h3 class="project-title">Smart Energy Monitoring System</h3>
+                        <p class="project-description">IoT-based energy monitoring solution with real-time power consumption tracking and analytics dashboard.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">ESP32</span>
+                            <span class="project-tag">Energy Monitoring</span>
+                            <span class="project-tag">IoT Dashboard</span>
+                            <span class="project-tag">Wireless Sensor</span>
+                        </div>
+                        <div style="margin-top: 1.25rem;">
+                            <button class="btn btn-primary" data-modal="project-5">View details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card additional-project" style="display: none;">
+                    <div class="project-content">
+                        <span class="project-category">Mechanical Design</span>
+                        <h3 class="project-title">Automated Conveyor System</h3>
+                        <p class="project-description">Designed and implemented an automated conveyor system with object sorting capabilities using computer vision and PLC control.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">PLC Programming</span>
+                            <span class="project-tag">Industrial Automation</span>
+                            <span class="project-tag">Mechanical Design</span>
+                            <span class="project-tag">Machine Vision</span>
+                        </div>
+                        <div style="margin-top: 1.25rem;">
+                            <button class="btn btn-primary" data-modal="project-6">View details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Show More Button -->
+            <div class="text-center" style="margin-top: 3rem;">
+                <button id="show-more-btn" class="btn btn-outline-primary">Show More Projects</button>
+            </div>
+        </div>
+
+        <!-- Project 1 Modal -->
+        <div id="project-1" class="modal" aria-hidden="true">
+            <div class="modal-overlay" tabindex="-1" data-close>
+                <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="project-1-title">
+                    <button class="modal-close" data-close aria-label="Close modal">&times;</button>
+                    <div class="modal-header">
+                        <h3 id="project-1-title">Large-Format 32" 8K Resin 3D Printer</h3>
+                        <span class="project-category">Advanced 3D Printing System</span>
+                    </div>
+                    <div class="modal-content">
+                        <p>Designed and developed a precision-driven, large-scale resin 3D printer capable of producing full human-body models and large structures. The system overcomes key challenges in large-format printing such as motion stability, model deformation, and real-time error detection.</p>
+                        
+                        <h4>System Integration:</h4>
+                        <ul>
+                            <li>Utilized Orange Pi 5 with customized Ubuntu 22.04 for seamless performance and reliability</li>
+                            <li>Integrated ESP32 microcontroller via UART for smooth stepper motor motion and electronic control</li>
+                        </ul>
+
+                        <h4>Software & Interface:</h4>
+                        <ul>
+                            <li>Built cross-platform control application with ElectronJS (NodeJS + React) for both server and printer environments</li>
+                            <li>Developed intuitive HDMI touchscreen interface for on-printer control and live monitoring</li>
+                            <li>Enabled real-time parameter adjustments during printing</li>
+                        </ul>
+
+                        <h4>Intelligent Features:</h4>
+                        <ul>
+                            <li>Implemented image processing (Python + OpenCV) for automatic fall detection</li>
+                            <li>Designed custom support file generation software for improved structural reliability</li>
+                            <li>Added patterning techniques to prevent bending in large prints</li>
+                            <li>Multi-printer management and monitoring through a centralized server application</li>
+                        </ul>
+                        <div class="gallery" data-gallery>
+                            <img src="public/printer.png" alt="3D Printer Overview">
+                            <img src="public/printer1.png" alt="3D Printer Detailed View" style="display:none;">
+                            <button class="gallery-prev" aria-label="Previous image">&#10094;</button>
+                            <button class="gallery-next" aria-label="Next image">&#10095;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 2 Modal -->
+        <div id="project-2" class="modal" aria-hidden="true">
+            <div class="modal-overlay" tabindex="-1" data-close>
+                <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="project-2-title">
+                    <button class="modal-close" data-close aria-label="Close modal">&times;</button>
+                    <div class="modal-header">
+                        <h3 id="project-2-title">Wi‑Fi‑Controlled Roller Machine for Liquid Plastic Mixing</h3>
+                        <span class="project-category">IoT & Automation</span>
+                    </div>
+                    <div class="modal-content">
+                        <p>Developed an automated roller mixer with remote monitoring and control capabilities for precise liquid plastic mixing applications.</p>
+                        <ul>
+                            <li>ESP32‑based Wi‑Fi control system</li>
+                            <li>Custom web interface for remote operation</li>
+                            <li>Temperature and speed monitoring</li>
+                            <li>Mechanical design with maintenance‑friendly layout</li>
+                        </ul>
+                        <div class="gallery" data-gallery>
+                            <img src="https://via.placeholder.com/1200x700?text=Roller+Mixer+Image+1" alt="Roller Mixer Overview">
+                            <img src="https://via.placeholder.com/1200x700?text=Roller+Mixer+Image+2" alt="Control Panel" style="display:none;">
+                            <img src="https://via.placeholder.com/1200x700?text=Roller+Mixer+Image+3" alt="Web Interface" style="display:none;">
+                            <button class="gallery-prev" aria-label="Previous image">&#10094;</button>
+                            <button class="gallery-next" aria-label="Next image">&#10095;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 3 Modal -->
+        <div id="project-3" class="modal" aria-hidden="true">
+            <div class="modal-overlay" tabindex="-1" data-close>
+                <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="project-3-title">
+                    <button class="modal-close" data-close aria-label="Close modal">&times;</button>
+                    <div class="modal-header">
+                        <h3 id="project-3-title">Advanced Control Systems Research</h3>
+                        <span class="project-category">Academic Research</span>
+                    </div>
+                    <div class="modal-content">
+                        <p>Research focused on developing and implementing advanced control algorithms for industrial automation systems.</p>
+                        <ul>
+                            <li>Model predictive control development</li>
+                            <li>System identification and modeling</li>
+                            <li>Real‑time implementation on embedded systems</li>
+                            <li>Performance validation on physical testbeds</li>
+                        </ul>
+                        <div class="gallery" data-gallery>
+                            <img src="https://via.placeholder.com/1200x700?text=Control+Research+Image+1" alt="Control Block Diagram">
+                            <img src="https://via.placeholder.com/1200x700?text=Control+Research+Image+2" alt="Simulation Results" style="display:none;">
+                            <img src="https://via.placeholder.com/1200x700?text=Control+Research+Image+3" alt="Test Setup" style="display:none;">
+                            <button class="gallery-prev" aria-label="Previous image">&#10094;</button>
+                            <button class="gallery-next" aria-label="Next image">&#10095;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Detail Modals -->
+    <div id="project-1" class="modal" aria-hidden="true" role="dialog" aria-labelledby="project-1-title">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <h3 id="project-1-title">Custom 3D Printer Machine Design</h3>
+            <p>Engineered a custom 3D printer emphasizing precision, vibration damping, and repeatability. Responsibilities included mechanical design (frame, kinematics, and motion system), firmware tuning, electronics integration, and safety systems.</p>
+            <ul class="modal-list">
+                <li>Designed rigid motion system and optimized belt paths to minimize backlash</li>
+                <li>Integrated TMC drivers for silent and precise control with input shaping</li>
+                <li>Custom Marlin/Klipper configuration and PID‑tuned thermal control</li>
+                <li>Developed calibration procedures and test prints for QA</li>
+            </ul>
+            <div class="gallery" data-gallery>
+                <!-- <img src="public/projects/3d-printer/1.jpg" alt="Printer frame" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+1'">
+                <img src="public/projects/3d-printer/2.jpg" alt="Motion system" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+2'" style="display:none;">
+                <img src="public/projects/3d-printer/3.jpg" alt="Electronics bay" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+3'" style="display:none;"> -->
+                <button class="gallery-prev" aria-label="Previous image">&#10094;</button>
+                <button class="gallery-next" aria-label="Next image">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="project-2" class="modal" aria-hidden="true" role="dialog" aria-labelledby="project-2-title">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <h3 id="project-2-title">Wi‑Fi‑Controlled Roller Machine for Liquid Plastic Mixing</h3>
+            <p>Built an industrial roller mixer with remote control via Wi‑Fi, featuring telemetry, safety interlocks, and tunable speed/torque profiles for homogeneous mixing.</p>
+            <ul class="modal-list">
+                <li>ESP32‑based controller with OTA updates and MQTT/HTTP APIs</li>
+                <li>Closed‑loop speed regulation and overload protection</li>
+                <li>Real‑time dashboard for monitoring temperature and RPM</li>
+                <li>Mechanical design with maintenance‑friendly layout</li>
+            </ul>
+            <div class="gallery" data-gallery>
+                <!-- <img src="public/projects/roller-mixer/1.jpg" alt="Roller mixer overview" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+1'">
+                <img src="public/projects/roller-mixer/2.jpg" alt="Electronics panel" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+2'" style="display:none;">
+                <img src="public/projects/roller-mixer/3.jpg" alt="HMI dashboard" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+3'" style="display:none;"> -->
+                <button class="gallery-prev" aria-label="Previous image">&#10094;</button>
+                <button class="gallery-next" aria-label="Next image">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="project-3" class="modal" aria-hidden="true" role="dialog" aria-labelledby="project-3-title">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <h3 id="project-3-title">Advanced Control Systems Research</h3>
+            <p>Explored LQR/MPC strategies and robust control for process and motion systems, with real‑time deployment and benchmarking against baseline PID controllers.</p>
+            <ul class="modal-list">
+                <li>Model identification and parameter estimation pipelines</li>
+                <li>Optimal control and constraint handling using MPC</li>
+                <li>Real‑time deployment with embedded targets</li>
+                <li>Performance validation on physical testbeds</li>
+            </ul>
+            <div class="gallery" data-gallery>
+                <!-- <img src="public/projects/advanced-control/1.jpg" alt="Control block diagram" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+1'">
+                <img src="public/projects/advanced-control/2.jpg" alt="Simulink model" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+2'" style="display:none;">
+                <img src="public/projects/advanced-control/3.jpg" alt="Real‑time setup" onerror="this.src='https://via.placeholder.com/1200x700?text=Image+3'" style="display:none;"> -->
+                <button class="gallery-prev" aria-label="Previous image">&#10094;</button>
+                <button class="gallery-next" aria-label="Next image">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 4 Modal -->
+    <div id="project-4" class="modal" aria-hidden="true" role="dialog" aria-labelledby="project-4-title">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <h3 id="project-4-title">Autonomous Mobile Robot with Computer Vision</h3>
+            <p>Developed an autonomous robot capable of mapping, object detection, and path planning using ROS and OpenCV. Navigates complex environments and avoids obstacles.</p>
+            <ul class="modal-list">
+                <li>SLAM with LIDAR/visual odometry</li>
+                <li>Real-time detection using OpenCV/TensorFlow</li>
+                <li>ROS Navigation Stack with path planning</li>
+                <li>Custom PID for precise motor control</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Project 5 Modal -->
+    <div id="project-5" class="modal" aria-hidden="true" role="dialog" aria-labelledby="project-5-title">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <h3 id="project-5-title">Smart Energy Monitoring System</h3>
+            <p>IoT-based energy monitoring with real-time power tracking and analytics. Helps optimize usage patterns through a web dashboard.</p>
+            <ul class="modal-list">
+                <li>ESP32-based metering with high accuracy</li>
+                <li>Web dashboard with historical trends</li>
+                <li>Alerts and recommendations</li>
+                <li>MQTT/REST integration</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Project 6 Modal -->
+    <div id="project-6" class="modal" aria-hidden="true" role="dialog" aria-labelledby="project-6-title">
+        <div class="modal-overlay" data-close></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close" data-close>&times;</button>
+            <h3 id="project-6-title">Automated Conveyor System</h3>
+            <p>Automated conveyor with object sorting using computer vision and PLC control. Sorts by color, size, and weight with high accuracy.</p>
+            <ul class="modal-list">
+                <li>OpenCV-based detection and classification</li>
+                <li>PLC control with HMI interface</li>
+                <li>Reliable pneumatic actuation</li>
+                <li>Error detection and recovery</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Project Modals -->
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100%;
+            cursor: pointer;
+        }
+
+        .modal-container {
+            position: relative;
+            background: white;
+            width: 90%;
+            max-width: 1000px;
+            margin: 2rem auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            cursor: default;
+            padding: 2rem;
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+
+        .modal.open .modal-container {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            line-height: 1;
+            padding: 0.5rem;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h3 {
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+        }
+
+        .modal-content {
+            line-height: 1.6;
+        }
+
+        .modal-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content ul {
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+
+        .modal-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery {
+            position: relative;
+            margin: 2rem 0;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #f8f9fa;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery img {
+            max-width: 100%;
+            max-height: 600px;
+            object-fit: contain;
+            display: none;
+        }
+
+        .gallery img:first-child {
+            display: block;
+        }
+
+        .gallery-prev,
+        .gallery-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .gallery-prev {
+            left: 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .gallery-next {
+            right: 0;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .gallery-prev:hover,
+        .gallery-next:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .modal-container {
+                width: 95%;
+                padding: 1rem;
+            }
+            
+            .gallery {
+                min-height: 200px;
+            }
+            
+            .gallery-prev,
+            .gallery-next {
+                width: 30px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+
+    <script>
+        // Enhanced modal functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Open modal when clicking buttons with data-modal attribute
+            document.querySelectorAll('[data-modal]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const modalId = this.getAttribute('data-modal');
+                    const modal = document.getElementById(modalId);
+                    if (modal) {
+                        // Close any open modals first
+                        document.querySelectorAll('.modal.open').forEach(m => {
+                            m.classList.remove('open');
+                            m.setAttribute('aria-hidden', 'true');
+                        });
+                        
+                        // Open the requested modal
+                        modal.classList.add('open');
+                        modal.setAttribute('aria-hidden', 'false');
+                        document.body.style.overflow = 'hidden'; // Prevent scrolling
+                        
+                        // Reset gallery to first image
+                        const gallery = modal.querySelector('.gallery');
+                        if (gallery) {
+                            const images = gallery.querySelectorAll('img');
+                            images.forEach((img, index) => {
+                                img.style.display = index === 0 ? 'block' : 'none';
+                            });
+                        }
+                    }
+                });
+            });
+
+            // Close modal when clicking close button or overlay
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target.hasAttribute('data-close') || 
+                        e.target.classList.contains('modal-overlay')) {
+                        closeModal(modal);
+                    }
+                });
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal.open').forEach(modal => {
+                        closeModal(modal);
+                    });
+                }
+            });
+
+            // Gallery navigation
+            document.querySelectorAll('.gallery').forEach(gallery => {
+                const prevBtn = gallery.querySelector('.gallery-prev');
+                const nextBtn = gallery.querySelector('.gallery-next');
+                const images = gallery.querySelectorAll('img');
+                let currentIndex = 0;
+
+                function showImage(index) {
+                    images.forEach((img, i) => {
+                        img.style.display = i === index ? 'block' : 'none';
+                    });
+                }
+
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        currentIndex = (currentIndex - 1 + images.length) % images.length;
+                        showImage(currentIndex);
+                    });
+                }
+
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        currentIndex = (currentIndex + 1) % images.length;
+                        showImage(currentIndex);
+                    });
+                }
+            });
+
+            function closeModal(modal) {
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = ''; // Re-enable scrolling
+            }
+        });
+    </script>
+
+    <section id="certifications" class="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications & Training</h2>
+            <div class="certifications-grid">
+                <div class="cert-card">
+                    <h3>Basic Community Safety Training Course</h3>
+                    <p>Comprehensive safety protocols and emergency response training</p>
+                </div>
+                <div class="cert-card">
+                    <h3>Continuing Professional Development Programme</h3>
+                    <p>Advanced professional development in engineering practices</p>
+                </div>
+                <div class="cert-card">
+                    <h3>Google Soft Skills Program</h3>
+                    <p>Professional communication and leadership development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact" style="background: linear-gradient(135deg, #f0f4ff 0%, #e6ecff 100%); padding: 8rem 0; position: relative; overflow: hidden; margin-top: 4rem; border-top: 1px solid rgba(0,0,0,0.05);">
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="section-header" style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="section-title" style="font-size: 2.8rem; margin-bottom: 1.5rem; color: #1a1a2e; position: relative; display: inline-block; font-weight: 700;">
+                    Get In Touch
+                    <span style="content: ''; display: block; width: 80px; height: 4px; background: linear-gradient(90deg, #3a86ff, #8338ec); position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); border-radius: 4px;"></span>
+                </h2>
+                <p class="section-subtitle" style="color: #6c757d; font-size: 1.2rem; max-width: 700px; margin: 1.5rem auto 0; line-height: 1.7;">
+                    I'm always excited to discuss new opportunities, research collaborations, or innovative projects in robotics and control systems. Feel free to reach out through any of the following channels.
+                </p>
+            </div>
+            
+            <div class="contact-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+                <!-- Email Card -->
+                <div class="contact-card" style="background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 15px 50px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.03); height: 100%;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #3a86ff, #8338ec);"></div>
+                    <div style="display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.8rem;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(58, 134, 255, 0.1); display: flex; align-items: center; justify-content: center; color: #3a86ff; font-size: 1.8rem; flex-shrink: 0;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 style="color: #1a1a2e; margin: 0; font-size: 1.4rem; font-weight: 700;">Email Me</h3>
+                    </div>
+                    <div style="padding-left: 0.8rem;">
+                        <div style="background: #f8f9ff; padding: 1rem; border-radius: 10px; margin-bottom: 1.2rem; border: 1px solid #e6ecff; word-break: break-all;">
+                            <a href="mailto:mohammadfurqan3234@gmail.com" style="color: #3a86ff; text-decoration: none; font-size: 1.05rem; font-weight: 500; transition: all 0.3s ease;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                                mohammadfurqan3234@gmail.com
+                            </a>
+                        </div>
+                        <p style="color: #6c757d; margin: 0; font-size: 0.95rem; line-height: 1.6;">I'll get back to you within 24 hours. For formal inquiries or detailed discussions.</p>
+                    </div>
+                </div>
+                
+                <!-- WhatsApp Card -->
+                <div class="contact-card" style="background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.03);">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #25D366, #128C7E);"></div>
+                    <div style="display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.5rem;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(37, 211, 102, 0.1); display: flex; align-items: center; justify-content: center; color: #25D366; font-size: 1.8rem; flex-shrink: 0;">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3 style="color: #1a1a2e; margin: 0; font-size: 1.4rem; font-weight: 600;">WhatsApp</h3>
+                    </div>
+                    <div style="padding-left: 0.5rem;">
+                        <a href="https://wa.me/33605535461" target="_blank" style="color: #25D366; text-decoration: none; font-size: 1.1rem; font-weight: 500; transition: all 0.3s ease; display: inline-block; border-bottom: 2px solid transparent; padding-bottom: 2px;" onmouseover="this.style.borderBottomColor='#25D366'" onmouseout="this.style.borderBottomColor='transparent'">
+                            +33 6 05 53 54 61
+                        </a>
+                        <p style="color: #6c757d; margin: 0.8rem 0 0; font-size: 0.95rem;">Available for calls and messages</p>
+                    </div>
+                </div>
+                
+                <!-- Location Card -->
+                <div class="contact-card" style="background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.03);">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #FF6B6B, #FF8E53);"></div>
+                    <div style="display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.5rem;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(255, 107, 107, 0.1); display: flex; align-items: center; justify-content: center; color: #FF6B6B; font-size: 1.8rem; flex-shrink: 0;">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 style="color: #1a1a2e; margin: 0; font-size: 1.4rem; font-weight: 600;">Location</h3>
+                    </div>
+                    <div style="padding-left: 0.5rem;">
+                        <a href="https://www.google.com/maps/place/Cité+Burgonnière,+5+Rue+des+Renards,+44300+Nantes,+France/@47.2007759,-1.5517303,17z/data=!3m1!4b1!4m6!3m5!1s0x4805ec0f9c8e4f6b:0x1e8c5c9f1c5e1b0f!8m2!3d47.2007759!4d-1.5517303!16s%2Fg%2F11c1zq9q9s?entry=ttu" target="_blank" style="text-decoration: none; color: inherit;">
+                            <p style="color: #1a1a2e; margin: 0 0 0.5rem; font-weight: 500; font-size: 1.1rem; transition: color 0.3s ease;">Cité Burgonnière, 5 Rue des Renards</p>
+                            <p style="color: #6c757d; margin: 0; font-size: 0.95rem;">44300 Nantes, France</p>
+                            <p style="color: #3a86ff; margin: 0.5rem 0 0; font-size: 0.9rem; display: flex; align-items: center; gap: 5px;">
+                                <i class="fas fa-map-marker-alt" style="font-size: 0.9em;"></i> View on Google Maps
+                            </p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="social-links" style="display: flex; justify-content: center; gap: 1.2rem; margin-top: 5rem; padding-top: 4rem; position: relative;">
+                <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);"></div>
+                <a href="#" style="width: 48px; height: 48px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: #3a86ff; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; font-size: 1.2rem;" onmouseover="this.transform='translateY(-5px)'; this.boxShadow='0 10px 25px rgba(0,0,0,0.1)'; this.background='#3a86ff'; this.color='white'" onmouseout="this.transform='translateY(0)'; this.boxShadow='0 5px 15px rgba(0,0,0,0.05)'; this.background='white'; this.color='#3a86ff'">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" style="width: 48px; height: 48px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: #24292e; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; font-size: 1.2rem;" onmouseover="this.transform='translateY(-5px)'; this.boxShadow='0 10px 25px rgba(0,0,0,0.1)'; this.background='#24292e'; this.color='white'" onmouseout="this.transform='translateY(0)'; this.boxShadow='0 5px 15px rgba(0,0,0,0.05)'; this.background='white'; this.color='#24292e'">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" style="width: 48px; height: 48px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: #1DA1F2; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; font-size: 1.2rem;" onmouseover="this.transform='translateY(-5px)'; this.boxShadow='0 10px 25px rgba(0,0,0,0.1)'; this.background='#1DA1F2'; this.color='white'" onmouseout="this.transform='translateY(0)'; this.boxShadow='0 5px 15px rgba(0,0,0,0.05)'; this.background='white'; this.color='#1DA1F2'">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://wa.me/33605535461" target="_blank" style="width: 48px; height: 48px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: #25D366; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; font-size: 1.2rem;" onmouseover="this.transform='translateY(-5px)'; this.boxShadow='0 10px 25px rgba(0,0,0,0.1)'; this.background='#25D366'; this.color='white'" onmouseout="this.transform='translateY(0)'; this.boxShadow='0 5px 15px rgba(0,0,0,0.05)'; this.background='white'; this.color='#25D366'">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; opacity: 0.08;">
+            <div style="position: absolute; top: 10%; left: 10%; width: 400px; height: 400px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; background: linear-gradient(45deg, #3a86ff, #8338ec); animation: float 20s ease-in-out infinite; filter: blur(40px);"></div>
+            <div style="position: absolute; bottom: 10%; right: 10%; width: 300px; height: 300px; border-radius: 50%; background: linear-gradient(45deg, #25D366, #128C7E); animation: float 15s ease-in-out infinite reverse; filter: blur(30px);"></div>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(45deg, #FF6B6B, #FF8E53); animation: float 18s ease-in-out infinite alternate; filter: blur(30px);"></div>
+        </div>
+        
+        <style>
+            @keyframes float {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                33% { transform: translateY(-20px) rotate(2deg); }
+                66% { transform: translateY(10px) rotate(-2deg); }
+            }
+            .contact-card:hover {
+                transform: translateY(-10px) !important;
+                box-shadow: 0 20px 60px rgba(58, 134, 255, 0.15) !important;
+            }
+            .contact {
+                position: relative;
+                z-index: 2;
+            }
+            .contact::before {
+                content: '';
+                position: absolute;
+                top: -100px;
+                left: 0;
+                width: 100%;
+                height: 100px;
+                background: linear-gradient(to bottom, transparent, rgba(240, 244, 255, 0.8));
+                z-index: 1;
+            }
+        </style>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2024 Mohammad Furqan Latif. All rights reserved.</p>
+                    <p>Passionate about Robotics, Control Systems, and Innovation</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        /* Enhanced Aesthetics */
+        
+        .profile-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .image-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .achievements {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .achievements h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .achievements ul {
+            list-style: none;
+        }
+        
+        .achievements li {
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        
+        .skill-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #3498db;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .skill-tags span {
+            background: #3498db;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .education-section {
+            margin-top: 4rem;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .subsection-title {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .education-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .education-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .education-year {
+            font-weight: bold;
+            color: #3498db;
+            font-size: 1.1rem;
+        }
+        
+        .education-content h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience {
+            background: #f8f9fa;
+        }
+        
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .experience-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .experience-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .experience-header h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+        }
+        
+        .experience-period {
+            background: #3498db;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .experience-company {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .experience-duties {
+            list-style: none;
+        }
+        
+        .experience-duties li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .experience-duties li:before {
+            content: "▶";
+            color: #3498db;
+            position: absolute;
+            left: 0;
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .project-icon {
+            font-size: 2rem;
+        }
+        
+        .project-category {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .project-tech span {
+            background: #f1f2f6;
+            color: #2c3e50;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid #ddd;
+        }
+        
+        .certifications {
+            background: #f8f9fa;
+        }
+        
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .cert-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #e74c3c;
+        }
+        
+        .cert-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-intro p {
+            font-size: 1.2rem;
+            color: #ecf0f1;
+        }
+        
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-card a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-content {
+            text-align: center;
+        }
+        
+        .footer-text p:first-child {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 15px 30px;
+        }
+    </style>
+    <script>
+        // Using single modal system based on the 'open' class (defined below under Enhanced modal functionality)
+
+        // Simple gallery navigation
+        document.querySelectorAll('[data-gallery]').forEach(gallery => {
+            let index = 0;
+            const images = Array.from(gallery.querySelectorAll('img'));
+            const prev = gallery.querySelector('.gallery-prev');
+            const next = gallery.querySelector('.gallery-next');
+
+            function show(i) {
+                images.forEach((img, idx) => {
+                    img.style.display = idx === i ? 'block' : 'none';
+                });
+            }
+            show(index);
+            prev?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                index = (index - 1 + images.length) % images.length;
+                show(index);
+            });
+            next?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                index = (index + 1) % images.length;
+                show(index);
+            });
+
+            // Show More Projects Functionality
+            document.addEventListener('DOMContentLoaded', function() {
+                const showMoreBtn = document.getElementById('show-more-btn');
+                const additionalProjects = document.querySelectorAll('.additional-project');
+                let isExpanded = false;
+
+                function toggleProjects(show) {
+                    additionalProjects.forEach(project => {
+                        if (show) {
+                            project.style.display = 'block';
+                            setTimeout(() => {
+                                project.style.opacity = '1';
+                                project.style.transform = 'translateY(0)';
+                                // No re-initialization needed; buttons are present in DOM on load
+                            }, 10);
+                        } else {
+                            project.style.opacity = '0';
+                            project.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                project.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                    showMoreBtn.textContent = show ? 'Show Less' : 'Show More Projects';
+                }
+
+                showMoreBtn.addEventListener('click', function() {
+                    isExpanded = !isExpanded;
+                    toggleProjects(isExpanded);
+                });
+
+                // Initialize additional projects with opacity and transform for smooth animation
+                additionalProjects.forEach(project => {
+                    project.style.opacity = '0';
+                    project.style.transform = 'translateY(20px)';
+                    project.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                });
+            });
+        });
+    </script>
+    <style>
+        /* Smooth animation for project cards */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</body>
+</html>
