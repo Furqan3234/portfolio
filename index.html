@@ -1196,7 +1196,7 @@ With experience in prototyping, simulation, and system design, I deliver both th
                 <!-- Project 2 - Teaser Card -->
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="public/hapi slider.png" alt="Roller Machine Overview" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px;">
+                        <img src="public/UI_RM_1.png" alt="Roller Machine Overview" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px;">
                         <div class="project-overlay">
                             <i class="fas fa-search-plus" style="font-size: 2rem; color: white;"></i>
                         </div>
@@ -1210,6 +1210,7 @@ With experience in prototyping, simulation, and system design, I deliver both th
                             <span class="project-tag">Wi‑Fi Control</span>
                             <span class="project-tag">Industrial Automation</span>
                             <span class="project-tag">Process Control</span>
+                            <span class="project-tag">Design for Manufacturing and Assembly</span>
                         </div>
                         <div style="margin-top: 1.25rem;">
                             <button class="btn btn-primary" data-modal="project-2">View details</button>
@@ -1474,29 +1475,54 @@ With experience in prototyping, simulation, and system design, I deliver both th
         <!-- Project 2 Modal -->
         <div id="project-2" class="modal" aria-hidden="true">
             <div class="modal-overlay" tabindex="-1" data-close>
-                <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="project-2-title">
-                    <button class="modal-close" data-close aria-label="Close modal">&times;</button>
-                    <div class="modal-header">
-                        <h3 id="project-2-title">Wi‑Fi‑Controlled Roller Machine for Liquid Plastic Mixing</h3>
-                        <span class="project-category">IoT & Automation</span>
-                    </div>
-                    <div class="modal-content">
-                        <p>Developed an automated roller mixer with remote monitoring and control capabilities for precise liquid plastic mixing applications.</p>
-                        <ul>
-                            <li>ESP32‑based Wi‑Fi control system</li>
-                            <li>Custom web interface for remote operation</li>
-                            <li>Temperature and speed monitoring</li>
-                            <li>Mechanical design with maintenance‑friendly layout</li>
-                        </ul>
-                        <div class="gallery" data-gallery>
-                            <img src="https://via.placeholder.com/1200x700?text=Roller+Mixer+Image+1" alt="Roller Mixer Overview">
-                            <img src="https://via.placeholder.com/1200x700?text=Roller+Mixer+Image+2" alt="Control Panel" style="display:none;">
-                            <img src="https://via.placeholder.com/1200x700?text=Roller+Mixer+Image+3" alt="Web Interface" style="display:none;">
-                            <button class="gallery-prev" aria-label="Previous image">&#10094;</button>
-                            <button class="gallery-next" aria-label="Next image">&#10095;</button>
-                        </div>
-                    </div>
+            <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="project-2-title">
+                <button class="modal-close" data-close aria-label="Close modal">&times;</button>
+                <div class="modal-header">
+                <h3 id="project-2-title">Wi‑Fi‑Controlled Roller Machine for Liquid Plastic Mixing</h3>
+                <span class="project-category">IoT & Automation</span>
                 </div>
+                <div class="modal-content">
+                <p>This intelligent roller machine was designed to ensure thorough and uniform mixing of liquid plastic materials before 3D printing. The system provides both lateral and circular rolling motion, achieving complete homogenization of resin or plastic solutions that tend to separate over time.</p>
+                
+                <p>The device is built around an ESP32 microcontroller with Wi-Fi connectivity, enabling remote operation and real-time status monitoring via a custom web interface. Users can start, stop, or schedule mixing sessions from any connected device, ensuring the plastic is optimally mixed and ready for printing at precise times.</p>
+
+                <h4>🧠 Key Features</h4>
+                <ul>
+                    <li>Dual-axis mechanical motion (lateral + circular) for optimal plastic homogenization</li>
+                    <li>Wi-Fi web interface for real-time control and monitoring</li>
+                    <li>Scheduled operation using onboard Real-Time Clock (RTC)</li>
+                    <li>Safety interlock system for secure motor control</li>
+                    <li>ESP32-based embedded control with OTA firmware support</li>
+                    <li>Scalable IoT design for multi-device management</li>
+                </ul>
+
+                <h4>⚙️ Skills & Technologies Demonstrated</h4>
+                <ul>
+                    <li>Embedded Systems Development (ESP32, Arduino Framework, PlatformIO)</li>
+                    <li>IoT & Web Integration (Wi-Fi control, HTML/CSS web UI)</li>
+                    <li>Automation & Motion Control (Stepper motor speed and jerk control)</li>
+                    <li>Electromechanical Design (roller mechanism, frame balancing, torque optimization)</li>
+                    <li>System Reliability & Safety Engineering (interlocks, fault detection, watchdog timers)</li>
+                </ul>
+                
+                <div class="gallery" data-gallery>
+                    <div class="gallery-item">
+                    <img src="public/3D_Model_RM.png" alt="Wi-Fi-Controlled Roller Machine Overview">
+                    <div class="gallery-caption">3D Model of Roller Machine</div>
+                    </div>
+                    <div class="gallery-item" style="display:none;">
+                    <img src="public/UI_RM_1.png" alt="Custom Web Interface for Remote Control">
+                    <div class="gallery-caption">Custom Web Interface for Remote Operation and Monitoring</div>
+                    </div>
+                    <div class="gallery-item" style="display:none;">
+                    <img src="public/UI_RM_2.png" alt="Dual-Axis Rolling Mechanism">
+                    <div class="gallery-caption">Web Interface for Scheduling and Monitoring</div>
+                    </div>
+                    <button class="gallery-prev" aria-label="Previous image">&#10094;</button>
+                    <button class="gallery-next" aria-label="Next image">&#10095;</button>
+                </div>
+                </div>
+            </div>
             </div>
         </div>
 
